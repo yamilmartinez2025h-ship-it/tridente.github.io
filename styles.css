@@ -1,0 +1,240 @@
+
+/* Variables de Diseño Global */
+:root {
+    --accent-orange: #ff5500;
+    --accent-orange-glow: rgba(255, 85, 0, 0.4);
+    --bg-dark-trans: rgba(10, 10, 10, 0.75);
+    --bg-orange-trans: rgba(255, 69, 0, 0.15);
+    --text-primary: #ffffff;
+    --text-muted: #cdcdcd;
+}
+
+/* Reset y Estilos Base */
+body {
+    /* Cambio a Space Grotesk para todo el texto base */
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-primary);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.85)), url("Images/doom.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Navbar Moderna */
+.navbar-custom {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--accent-orange);
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links-group {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link-item {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link-item:hover {
+    color: var(--accent-orange);
+}
+
+/* Animación de barra inferior al hacer hover en el menú */
+.nav-link-item::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.nav-link-item:hover::after {
+    width: 100%;
+}
+
+.logo {
+    width: 45px;
+    height: auto;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+}
+
+/* Encabezado y Título Principal */
+.saludo-header {
+    margin-top: 120px;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+/* Contenedor de Secciones */
+.content-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.info-section {
+    position: relative;
+    padding: 50px 0;
+}
+
+/* Tarjetas de Contenido Estilo Cyberpunk/DOOM */
+.custom-card {
+    padding: 45px;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-orange {
+    background: linear-gradient(135deg, rgba(255, 85, 0, 0.1), rgba(10, 10, 10, 0.8));
+    border-left: 5px solid var(--accent-orange);
+    box-shadow: 0 10px 30px rgba(255, 85, 0, 0.05);
+}
+
+.card-dark {
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.6), rgba(5, 5, 5, 0.85));
+    border-left: 5px solid #444444;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtítulos dentro del desarrollo (H3, H4, H5) heredan Orbitron para mantener el estilo de juego */
+.custom-card h3, .custom-card h4, .custom-card h5 {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 25px;
+    color: #ffffff;
+}
+
+.custom-card h3 { font-size: 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+.custom-card h4 { font-size: 1.2rem; }
+.custom-card h5 { font-size: 1.05rem; }
+
+/* Tipografías de Secciones */
+.section-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.section-text, .custom-card p, .custom-card li {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 400; /* Subido a 400 para mejorar drásticamente la lectura sobre fondo oscuro */
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.custom-card ul {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+/* Sección del Carrusel */
+.carousel-section {
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.carrusel-contenedor {
+    max-width: 850px;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.carrusel-contenedor .carousel-inner img {
+    height: 480px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Footer Estilizado */
+footer {
+    background-color: #050505;
+    border-top: 2px solid var(--accent-orange);
+    color: #888888;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 80px;
+}
+
+.footer-credit {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.footer-credit span {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.footer-link {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.footer-link a {
+    color: var(--accent-orange);
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+/* Estilos para la imagen insertada en Desarrollo */
+.hardware-spec-img {
+    width: 100%;           /* Asegura adaptabilidad en pantallas chicas */
+    max-width: 650px;      /* Tamaño óptimo para que luzca como una tabla legible */
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
